@@ -1,0 +1,12 @@
+# Local COMSOL inputs and MATLAB files
+/data/
+f_Q_*.txt
+surface_*.txt
+*.mph
+*.mph.*
+*.mat
+*.asv
+*.m~
+
+# Export folders produced by tools/plotSettings.m
+/*_m[0-9]*_*mm/
