@@ -6,7 +6,13 @@ else
     % 在未安装 slanCM 的电脑上使用蓝白红备用色表
     colors = interp1([-1 0 1],[0.02 0.19 0.38; 1 1 1; 0.40 0 0.12],linspace(-1,1,256));
 end
+% 接受 1 和 [-1 1] 两种写法，保证蓝白红色表的白色对应零。
 limit = s3Max;
+if isnumeric(limit) && numel(limit)==2 && limit(1)==-limit(2)
+    limit = limit(2);
+end
+assert(isempty(limit) || (isnumeric(limit) && isreal(limit) && isscalar(limit) && ...
+    isfinite(limit) && limit>0),'s3Max 应为 []、正数或对称递增区间，例如 [-1 1]。');
 if isempty(limit)
     peak = max(abs(s3(:)));
     unit = 10^floor(log10(max(peak,eps)));

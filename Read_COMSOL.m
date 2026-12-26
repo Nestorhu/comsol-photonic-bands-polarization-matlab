@@ -1,10 +1,19 @@
 %% 1. 两张表用同一组 kx2、ky2 和复本征频率。导出顺序见「使用说明.md」
-fileF = fullfile(dataDir,['f_Q_' tag '.txt']);
-fileC = fullfile(dataDir,['surface_' tag '.txt']);
+% 优先读取自己的数据。仅当默认目录中两张表都不存在时，才尝试随附示例。
+nameF = ['f_Q_' tag '.txt'];
+nameC = ['surface_' tag '.txt'];
+if strcmp(dataDir,fullfile(folder,'data')) && ~isfile(fullfile(dataDir,nameF)) && ...
+        ~isfile(fullfile(dataDir,nameC)) && isfile(fullfile(folder,'examples',nameF))
+    dataDir = fullfile(folder,'examples');
+end
+fprintf('数据目录  %s\n',dataDir);
+fileF = fullfile(dataDir,nameF);
+fileC = fullfile(dataDir,nameC);
 assert(isfile(fileF),'找不到频率表，请检查 tag 和 dataDir。预期文件为 %s',fileF);
 assert(isfile(fileC),'找不到表面积分表，请检查 tag 和 dataDir。预期文件为 %s',fileC);
-dataF = load(fileF);
-dataC = load(fileC);
+% readmatrix 保留第 3 列的虚部，用于核对两张表中的同一个复本征频率
+dataF = readmatrix(fileF,'FileType','text','CommentStyle','%');
+dataC = readmatrix(fileC,'FileType','text','CommentStyle','%');
 
 assert(size(dataF,2)>=5,'f_Q 表需要 5 列，最后两列应为频率 (THz) 和 Q。');
 assert(size(dataC,2)>=9,'surface 表需要 9 列，第 4 至 9 列是 x、y、z 分量的实部和虚部。');

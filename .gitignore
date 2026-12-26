@@ -10,3 +10,11 @@ surface_*.txt
 
 # Export folders produced by tools/plotSettings.m
 /*_m[0-9]*_*mm/
+
+# Only these four example tables are intended for publication.
+!/examples/f_Q_delta0nm.txt
+!/examples/surface_delta0nm.txt
+!/examples/f_Q_delta10nm.txt
+!/examples/surface_delta10nm.txt
+*.zip
+/gallery/
